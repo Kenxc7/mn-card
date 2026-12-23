@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M&amp;N Card — The Mark of Connection</title>
+  <meta name="description"
+    content="M&amp;N Card's cozy digital diary, social links hub, favorite moments, and game IDs directory.">
+
+  <!-- Open Graph / Social Share Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="M&amp;N Card — The Mark of Connection">
+  <meta property="og:description"
+    content="Welcome to my corner — playlists, social links, film moments, and game IDs in one clean Bento space.">
+  <meta property="og:image" content="assets/images/mn-logo.jpg">
+
+  <!-- Brand Favicon & Touch Icon (v2.27 — direct logo fallback; crop M&N-only PNG derivatives when local image tools are available) -->
+  <link rel="icon" type="image/jpeg" href="assets/images/mn-logo.jpg?v=2.27">
+  <link rel="shortcut icon" href="assets/images/mn-logo.jpg?v=2.27">
+  <link rel="apple-touch-icon" href="assets/images/mn-logo.jpg?v=2.27">
+
+  <!-- Google Fonts: Playfair Display & Inter (non-blocking so slow fonts never stall first paint) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+    media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
+  </noscript>
+
+  <!-- Zero-FOUC Theme Hydrator (runs synchronously before CSS paints) -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('profile_theme_v1');
+        if (!raw) return;
+        var parsed = JSON.parse(raw);
+        var id = parsed && parsed.themeId;
+        if (
+          id === 'pastel-aura' ||
+          id === 'midnight-velvet' ||
+          id === 'matcha-cream' ||
+          id === 'rose-quartz'
+        ) {
+          document.documentElement.dataset.theme = id;
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <style id="mn-loader-critical">
+    :root {
+      --mn-bg: #FCFBF9;
+      --mn-ink: #1A1A1A;
+      --mn-accent: #B28268;
+      --mn-track: rgba(26, 26, 26, .1);
+      --mn-orb1: rgba(255, 214, 198, .58);
+      --mn-orb2: rgba(204, 223, 255, .52)
+    }
+
+    [data-theme="midnight-velvet"] {
+      --mn-bg: #0E0E13;
+      --mn-ink: #F4F4F6;
+      --mn-accent: #D9A88F;
+      --mn-track: rgba(255, 255, 255, .14);
+      --mn-orb1: rgba(92, 54, 138, .4);
+      --mn-orb2: rgba(217, 168, 143, .28)
+    }
+
+    [data-theme="matcha-cream"] {
+      --mn-bg: #F6F4EE;
+      --mn-ink: #24231E;
+      --mn-accent: #658060;
+      --mn-track: rgba(36, 35, 30, .11);
+      --mn-orb1: rgba(202, 222, 194, .65);
+      --mn-orb2: rgba(242, 233, 216, .7)
+    }
+
+    [data-theme="rose-quartz"] {
+      --mn-bg: #FDF7F9;
+      --mn-ink: #261C22;
+      --mn-accent: #C2768E;
+      --mn-track: rgba(38, 28, 34, .1);
+      --mn-orb1: rgba(250, 214, 228, .65);
+      --mn-orb2: rgba(235, 220, 245, .58)
+    }
+
+    .mn-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--mn-bg);
+      color: var(--mn-ink);
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      transition: opacity .4s ease, transform .4s ease
+    }
+
+    .mn-curtain.is-leaving {
+      opacity: 0;
+      transform: scale(1.015);
+      pointer-events: none
+    }
+
+    .mn-curtain__orb {
+      position: absolute;
+      width: min(360px, 84vw);
+      height: min(360px, 84vw);
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, var(--mn-orb1), transparent 62%), radial-gradient(circle at 70% 65%, var(--mn-orb2), transparent 65%);
+      filter: blur(36px);
+      animation: mnBreathe 3.2s ease-in-out infinite;
+      pointer-events: none
+    }
+
+    .mn-curtain__inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px
+    }
+
+    .mn-curtain__logo-frame {
+      width: min(168px, 44vw);
+      aspect-ratio: 1/1;
+      border-radius: 28px;
+      overflow: hidden;
+      margin: 0 auto 18px;
+      display: block;
+      border: 1px solid rgba(0, 0, 0, .08);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .14)
+    }
+
+    .mn-curtain__logo-frame[hidden] {
+      display: none
+    }
+
+    .mn-curtain__logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    [data-theme="midnight-velvet"] .mn-curtain__logo-frame {
+      border-color: rgba(255, 255, 255, .12);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, .5)
+    }
+
+    .mn-wordmark {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px
+    }
+
+    .mn-wordmark__mono {
+      font-weight: 800;
+      font-size: clamp(2.8rem, 8vw, 4.25rem);
+      line-height: .92;
+      letter-spacing: -.04em
+    }
+
+    .mn-wordmark__sub {
+      font-weight: 600;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      letter-spacing: .2em;
+      line-height: 1.15
+    }
+
+    .mn-wordmark__tag {
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .28em;
+      opacity: .72
+    }
+
+    .mn-curtain__track {
+      position: relative;
+      width: min(220px, 60vw);
+      height: 4px;
+      margin-top: 6px;
+      border-radius: 9999px;
+      background: var(--mn-track);
+      overflow: hidden
+    }
+
+    .mn-curtain__bar {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 44%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent, var(--mn-accent), transparent);
+      animation: mnGlide 1.35s ease-in-out infinite
+    }
+
+    .mn-curtain__caption {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      opacity: .68
+    }
+
+    @keyframes mnBreathe {
+
+      0%,
+      100% {
+        transform: scale(.95);
+        opacity: .82
+      }
+
+      50% {
+        transform: scale(1.06);
+        opacity: 1
+      }
+    }
+
+    @keyframes mnGlide {
+      0% {
+        transform: translateX(-110%)
+      }
+
+      100% {
+        transform: translateX(260%)
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      .mn-curtain__orb,
+      .mn-curtain__bar {
+        animation: none
+      }
+
+      .mn-curtain__bar {
+        width: 64%;
+        left: 18%
+      }
+
+      .mn-curtain {
+        transition: opacity .15s ease
+      }
+    }
+  </style>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/cropper.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/music.js" defer></script>
+  <script src="js/notebook.js" defer></script>
+  <script src="js/games.js" defer></script>
+  <script src="js/floating-dock.js" defer></script>
+  <script src="js/theme.js" defer></script>
+</head>
+
+<body>
+  <!-- v2.13 Branded Breathing Aura Loading Curtain -->
+  <div id="mn-curtain" class="mn-curtain" role="status" aria-live="polite" aria-label="Loading M&amp;N Card">
+    <span class="mn-curtain__orb" aria-hidden="true"></span>
+    <div class="mn-curtain__inner">
+      <div class="mn-curtain__logo-frame" hidden>
+        <img class="mn-curtain__logo" src="assets/images/mn-logo.jpg" alt="M&amp;N Card" width="168" height="168"
+          decoding="async"
+          onload="this.parentElement.hidden=false;var w=this.parentElement.nextElementSibling;if(w)w.hidden=true;"
+          onerror="this.parentElement.hidden=true;var w=this.parentElement.nextElementSibling;if(w)w.hidden=false;">
+      </div>
+      <div class="mn-wordmark">
+        <span class="mn-wordmark__mono">M&amp;N</span>
+        <span class="mn-wordmark__sub">M&amp;N CARD</span>
+        <span class="mn-wordmark__tag">THE MARK OF CONNECTION</span>
+      </div>
+      <div class="mn-curtain__track" aria-hidden="true">
+        <span class="mn-curtain__bar"></span>
+      </div>
+      <span class="mn-curtain__caption">Loading...</span>
+    </div>
+    <script>
+      window.setTimeout(function () { var c = document.getElementById('mn-curtain'); if (!c || c.hidden) return; c.classList.add('is-leaving'); window.setTimeout(function () { c.hidden = true; }, 420); }, 2500);
+    </script>
+  </div>
+
+  <!-- Top 2px Hairline Progress Bar -->
+  <div id="mn-top-progress" class="mn-top-progress" aria-hidden="true">
+    <span class="mn-top-progress__bar"></span>
+  </div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content" class="page-shell">
+    <!-- ROW 1: Full-Width Hero Card -->
+    <section id="home" class="card hero-card" aria-labelledby="hero-title">
+      <div class="hero-banner banner-media has-fallback" aria-hidden="true">
+        <img id="hero-banner-img" class="hero-banner__img" src="assets/images/hero-banner.jpg"
+          data-default-src="assets/images/hero-banner.jpg" alt="Profile hero banner" width="1200" height="525"
+          fetchpriority="high" decoding="async">
+        <span class="fallback-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <circle cx="8.5" cy="9.5" r="1.5" />
+            <path d="m21 15-5-5L5 20" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="banner-controls" data-role="banner-controls">
+        <button type="button" id="banner-change-btn" class="banner-ctrl-btn banner-change-btn"
+          aria-label="Change hero banner" aria-busy="false" title="Saved locally for now — ready for database sync">
+          <span class="banner-pill-visual">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+              <circle cx="12" cy="13" r="3" />
+            </svg>
+            <span id="banner-change-label">Change Banner</span>
+          </span>
+        </button>
+
+        <button type="button" id="banner-adjust-btn" class="banner-ctrl-btn banner-reset-btn"
+          aria-label="Adjust current banner crop and angle" title="Adjust banner" hidden>
+          <span class="banner-pill-visual is-icon-only">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2v14a2 2 0 0 0 2 2h14" />
+              <path d="M18 22V8a2 2 0 0 0-2-2H2" />
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" id="banner-reset-btn" class="banner-ctrl-btn banner-reset-btn"
+          aria-label="Reset banner to default" title="Reset banner to default" hidden>
+          <span class="banner-pill-visual is-icon-only">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </span>
+        </button>
+
+        <input id="banner-file-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      </div>
+
+      <div class="hero-profile-row">
+        <div class="hero-identity">
+          <h1 id="hero-title" class="hero-name">M&amp;N Card</h1>
+          <div class="hero-meta-row">
+            <span class="hero-handle">@mncard</span>
+            <p class="welcome-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>✨ Welcome to my corner</span>
+            </p>
+          </div>
+
+          <div class="hero-identity-bottom">
+            <!-- Visits (read-only NFC/QR counter) + Interactive Followers & Likes capsules (backed by window.StatsStore) -->
+            <div class="hero-stats" aria-label="Profile statistics">
+              <div class="hero-stat-readonly" data-stat="visits" aria-live="polite" title="128 Visits">
+                <div class="hero-stat__top">
+                  <span class="hero-stat-value" data-stat-count="visits">128</span>
+                  <span class="hero-stat__delta" data-stat-delta="visits" aria-hidden="true" hidden>+1</span>
+                </div>
+                <span class="hero-stat-label hero-stat-label--icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span>Visits</span>
+                </span>
+              </div>
+
+              <button type="button" class="hero-stat-pill hero-stat-pill--follow" data-stat="followers"
+                aria-pressed="false" aria-label="Follow profile, 11 Followers" title="11 Followers">
+                <span class="hero-stat-value" data-stat-count="followers">11</span>
+                <span class="hero-stat-label hero-stat-label--icon">
+                  <svg class="icon-follow-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <line x1="19" y1="8" x2="19" y2="14" />
+                    <line x1="22" y1="11" x2="16" y2="11" />
+                  </svg>
+                  <svg class="icon-follow-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <polyline points="16 11 18 13 22 9" />
+                  </svg>
+                  <span>Followers</span>
+                </span>
+              </button>
+
+              <button type="button" class="hero-stat-pill hero-stat-pill--like" data-stat="likes" aria-pressed="false"
+                aria-label="Like profile, 6 Likes" title="6 Likes">
+                <span class="hero-stat-value" data-stat-count="likes">6</span>
+                <span class="hero-stat-label hero-stat-label--icon">
+                  <svg class="icon-stat-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  </svg>
+                  <span>Likes</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="profile-controls-inline" data-role="profile-controls">
+              <button type="button" id="open-edit-profile-btn" class="edit-profile-btn"
+                aria-label="Edit profile and note card" aria-haspopup="dialog" aria-controls="profile-modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+                <span class="edit-profile-label">Edit Profile</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-avatar-wrap">
+          <div class="avatar-frame has-fallback" data-initials="MN">
+            <img id="hero-avatar-img" src="assets/images/profile.jpg" alt="Portrait of M&amp;N Card" width="240"
+              height="240" fetchpriority="high" decoding="async">
+          </div>
+          <div class="avatar-edit-slot" data-role="profile-controls">
+            <button type="button" id="avatar-edit-badge-btn" class="avatar-edit-badge" aria-label="Edit profile photo"
+              title="Edit profile photo" aria-haspopup="dialog" aria-controls="profile-modal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                <circle cx="12" cy="13" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Crystal-Clear Liquid Glass "Now Playing" Bar -->
+      <div class="hero-player-wrap">
+        <div class="now-playing-card hero-player" role="region" aria-label="Now playing audio player">
+          <button type="button" class="audio-toggle-btn" data-audio-toggle aria-pressed="false"
+            aria-label="Play Break From Toronto by PARTYNEXTDOOR">
+            <span class="audio-toggle-visual" aria-hidden="true">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.67-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="5" width="4" height="14" rx="1" />
+                <rect x="14" y="5" width="4" height="14" rx="1" />
+              </svg>
+            </span>
+          </button>
+
+          <div class="now-playing-meta">
+            <span class="now-playing-eyebrow">
+              <span class="now-playing-eyebrow-text">Now Playing</span>
+              <span class="hero-source-badge" data-hero-source-badge hidden></span>
+            </span>
+            <span class="now-playing-track">
+              <span class="now-playing-title" data-track-title>Loading chill playlist...</span>
+              <span class="now-playing-sep" aria-hidden="true">•</span>
+              <span class="now-playing-artist" data-track-artist>Audius</span>
+            </span>
+          </div>
+
+          <div class="audio-progress" role="slider" tabindex="0" aria-label="Audio playback progress" aria-valuemin="0"
+            aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00 of 0:00">
+            <div class="audio-progress-fill" style="width: 0%;"></div>
+            <span class="audio-progress-thumb" aria-hidden="true"></span>
+          </div>
+
+          <div class="hero-player-status">
+            <span class="audio-time" data-audio-time>0:00 / 0:00</span>
+            <span class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </div>
+
+          <button type="button" class="audio-mute-btn hero-mute-btn" data-audio-mute aria-pressed="false"
+            aria-label="Mute audio">
+            <span class="mute-visual" aria-hidden="true">
+              <svg class="icon-volume-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <svg class="icon-volume-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <line x1="22" y1="9" x2="16" y2="15" />
+                <line x1="16" y1="9" x2="22" y2="15" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 2: Equal-Height 2-Column Split (Desktop 1.38fr / 1fr) -->
+    <div class="bento-grid">
+      <!-- Left: "Flow's note" -->
+      <article id="about" class="card note-card" aria-labelledby="note-heading">
+        <div class="note-top">
+          <div class="note-header-row">
+            <h2 id="note-heading" class="serif-heading is-italic">Flow's note</h2>
+            <span class="note-edit-slot" data-role="profile-controls">
+              <button type="button" id="open-edit-note-btn" class="note-edit-btn"
+                aria-label="Edit Flow's note bio and tags" title="Edit note" aria-haspopup="dialog"
+                aria-controls="profile-modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+              </button>
+            </span>
+          </div>
+          <p class="note-subtitle">welcome to my digital tambayan.</p>
+        </div>
+
+        <ul class="tag-list" aria-label="Personal vibe tags">
+          <li class="vibe-tag">#music</li>
+          <li class="vibe-tag">#stargirl</li>
+          <li class="vibe-tag">#cozy vibes</li>
+        </ul>
+
+        <p class="note-copy">cozy playlists, late-night games, and daily snaps.</p>
+
+        <!-- Dark Ambient Obsidian Glass Music Player (Synced with Hero Now Playing) -->
+        <div class="flow-player" role="region" aria-label="Ambient music player">
+          <div class="flow-player__glow flow-player__glow-a" aria-hidden="true"></div>
+          <div class="flow-player__glow flow-player__glow-b" aria-hidden="true"></div>
+          <div class="flow-player__scrim" aria-hidden="true"></div>
+
+          <div class="flow-player__top">
+            <div class="flow-player__art-wrap has-fallback">
+              <img class="flow-player__art is-active" data-flow-art-a src="assets/images/album-art.jpg"
+                alt="Album artwork for current track" width="320" height="320">
+              <img class="flow-player__art" data-flow-art-b alt="" aria-hidden="true" width="320" height="320">
+              <span class="fallback-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="flow-player__panel">
+              <div class="flow-player__header">
+                <!-- 1. Utility Row -->
+                <div class="flow-player__utility">
+                  <span class="flow-player__status">
+                    <span class="flow-player__status-dot" aria-hidden="true"></span>
+                    <span data-audio-status-label>Paused</span>
+                    <span class="flow-source-badge" data-flow-source-badge hidden></span>
+                  </span>
+
+                  <div class="flow-player__utility-actions">
+                    <button type="button" class="flow-like-btn" data-audio-like aria-pressed="false"
+                      aria-label="Like current track">
+                      <span class="flow-like-visual" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path
+                            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                        </svg>
+                      </span>
+                    </button>
+
+                    <button type="button" id="open-song-search-btn" class="flow-change-btn" aria-expanded="false"
+                      aria-controls="song-search-dialog" aria-label="Change song">
+                      <span class="flow-change-visual">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="11" cy="11" r="8" />
+                          <path d="m21 21-4.3-4.3" />
+                        </svg>
+                        <span>Change</span>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 2. Track Meta -->
+                <div class="flow-player__meta" data-flow-meta>
+                  <span class="flow-player__title" data-track-title>Loading chill playlist...</span>
+                  <span class="flow-player__artist" data-track-artist>Audius</span>
+                </div>
+              </div>
+
+              <!-- 3. Interactive Vertical-Bar Waveform Scrubber -->
+              <div class="flow-player__scrubber">
+                <div class="flow-waveform" data-waveform-scrubber role="slider" tabindex="0"
+                  aria-label="Seek track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+                  aria-valuetext="0:00 of 0:00"></div>
+                <div class="flow-player__times">
+                  <span data-flow-elapsed>0:00</span>
+                  <span data-flow-remaining>0:00</span>
+                </div>
+              </div>
+
+              <!-- 4. Main Playback Controls Row -->
+              <div class="flow-player__controls" role="group" aria-label="Playback controls">
+                <button type="button" class="flow-ctrl-btn flow-ctrl-secondary" data-audio-shuffle aria-pressed="false"
+                  aria-label="Shuffle playlist">
+                  <span class="flow-ctrl-visual" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <polyline points="16 3 21 3 21 8" />
+                      <line x1="4" y1="20" x2="21" y2="3" />
+                      <polyline points="21 16 21 21 16 21" />
+                      <line x1="15" y1="15" x2="21" y2="21" />
+                      <line x1="4" y1="4" x2="9" y2="9" />
+                    </svg>
+                  </span>
+                </button>
+
+                <button type="button" class="flow-ctrl-btn" data-audio-prev aria-label="Previous track">
+                  <span class="flow-ctrl-visual" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <rect x="4" y="5" width="2.4" height="14" rx="1" />
+                      <path d="M19 5.5v13a1 1 0 0 1-1.56.83L8.5 13.33a1 1 0 0 1 0-1.66l8.94-6A1 1 0 0 1 19 5.5z" />
+                    </svg>
+                  </span>
+                </button>
+
+                <button type="button" class="flow-ctrl-btn flow-ctrl-play" data-audio-toggle aria-pressed="false"
+                  aria-label="Play current track">
+                  <span class="flow-ctrl-visual" aria-hidden="true">
+                    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.67-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+                    </svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+                      <rect x="6" y="5" width="4" height="14" rx="1" />
+                      <rect x="14" y="5" width="4" height="14" rx="1" />
+                    </svg>
+                  </span>
+                </button>
+
+                <button type="button" class="flow-ctrl-btn" data-audio-next aria-label="Next track">
+                  <span class="flow-ctrl-visual" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <rect x="17.6" y="5" width="2.4" height="14" rx="1" />
+                      <path d="M5 5.5v13a1 1 0 0 0 1.56.83l8.94-6a1 1 0 0 0 0-1.66l-8.94-6A1 1 0 0 0 5 5.5z" />
+                    </svg>
+                  </span>
+                </button>
+
+                <button type="button" class="flow-ctrl-btn flow-ctrl-secondary" data-audio-repeat data-repeat-mode="off"
+                  aria-pressed="false" aria-label="Repeat mode: off">
+                  <span class="flow-ctrl-visual" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <polyline points="17 1 21 5 17 9" />
+                      <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                      <polyline points="7 23 3 19 7 15" />
+                      <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                    </svg>
+                    <span class="flow-repeat-badge" aria-hidden="true">1</span>
+                  </span>
+                  <span class="flow-repeat-dot" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" class="flow-ctrl-btn flow-ctrl-secondary flow-ctrl-mobile-mute audio-mute-btn"
+                  data-audio-mute aria-pressed="false" aria-label="Mute audio">
+                  <span class="mute-visual" aria-hidden="true">
+                    <svg class="icon-volume-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                    </svg>
+                    <svg class="icon-volume-off" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                      <line x1="22" y1="9" x2="16" y2="15" />
+                      <line x1="16" y1="9" x2="22" y2="15" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+
+              <!-- 5. Volume Slider Row -->
+              <div class="flow-player__volume">
+                <button type="button" class="flow-mute-btn audio-mute-btn" data-audio-mute aria-pressed="false"
+                  aria-label="Mute audio">
+                  <span class="mute-visual" aria-hidden="true">
+                    <svg class="icon-volume-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                    </svg>
+                    <svg class="icon-volume-off" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                      <line x1="22" y1="9" x2="16" y2="15" />
+                      <line x1="16" y1="9" x2="22" y2="15" />
+                    </svg>
+                  </span>
+                </button>
+
+                <input type="range" class="flow-volume-slider" data-audio-volume min="0" max="1" step="0.01"
+                  value="0.85" aria-label="Audio volume" style="--vol-pct: 85%;">
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom "Up next" Thumbnail Queue Strip -->
+          <div class="flow-queue">
+            <div class="flow-queue__header">
+              <span class="flow-queue__title">Up next</span>
+              <span class="flow-queue__summary" data-queue-summary>Loading tracks...</span>
+            </div>
+
+            <div class="flow-queue__rail">
+              <div class="flow-queue__track" data-queue-track role="listbox" aria-label="Up next playlist queue">
+                <span class="flow-queue__lens" data-queue-lens aria-hidden="true" hidden></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="music-inline-error" class="music-inline-error" hidden>
+            <span class="music-inline-error-text">Unable to load online tracks right now</span>
+            <button type="button" id="music-inline-retry-btn" class="music-retry-btn">Retry</button>
+          </div>
+        </div>
+
+        <!-- Elevated Desktop Popover / Mobile Bottom Sheet for Changing Song -->
+        <div id="song-search-backdrop" class="dialog-backdrop song-search-backdrop" hidden></div>
+        <div id="song-search-dialog" class="song-search-dialog" role="dialog" aria-modal="false"
+          aria-labelledby="song-search-title" hidden>
+          <div class="dialog-header">
+            <h3 id="song-search-title" class="dialog-title">Change Song</h3>
+            <button type="button" id="close-song-search-btn" class="dialog-close-btn" aria-label="Close song search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="song-source-tabs" role="tablist" aria-label="Audio sources">
+            <button type="button" id="music-tab-audius" class="song-source-tab is-active" role="tab"
+              aria-selected="true" aria-controls="song-search-panel" data-source-tab="audius" tabindex="0">
+              Full Songs
+            </button>
+            <button type="button" id="music-tab-itunes" class="song-source-tab" role="tab" aria-selected="false"
+              aria-controls="song-search-panel" data-source-tab="itunes" tabindex="-1">
+              Top Hits · 30s
+            </button>
+            <button type="button" id="music-tab-radio" class="song-source-tab" role="tab" aria-selected="false"
+              aria-controls="song-search-panel" data-source-tab="radio" tabindex="-1">
+              Live Radio
+            </button>
+          </div>
+
+          <div class="song-search-input-wrap">
+            <span class="song-search-input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </span>
+            <input id="song-search-input" class="form-input song-search-input" type="search"
+              placeholder="Search lofi, r&amp;b, chill..." autocomplete="off" aria-label="Search online songs">
+          </div>
+
+          <div id="song-mood-chips" class="song-mood-chips" role="group" aria-label="Quick mood filters"></div>
+
+          <div id="song-search-panel" class="song-search-panel" role="tabpanel" aria-labelledby="music-tab-audius">
+            <div id="song-search-results" class="song-search-results" aria-live="polite"></div>
+          </div>
+
+          <p id="song-search-footer" class="song-search-footer">Full-length tracks via Audius</p>
+        </div>
+      </article>
+
+      <!-- Right: Interactive 3D Flipping Memory Book Card -->
+      <article id="memory-book" class="card memory-book-card" aria-labelledby="memory-book-heading">
+        <div class="memory-book-header">
+          <div class="memory-book-title-group">
+            <h2 id="memory-book-heading" class="serif-heading is-italic">Memory Book</h2>
+            <span id="notebook-page-count" class="memory-book-count">3 Pages</span>
+          </div>
+
+          <button type="button" id="open-add-photo-header-btn" class="btn-add-photo-pill" data-open-add-photo
+            aria-expanded="false" aria-controls="add-photo-dialog">+ Add Photo</button>
+        </div>
+
+        <div class="notebook-stage">
+          <div class="notebook-scene">
+            <div id="notebook-3d" class="notebook-3d is-closed" tabindex="0" role="region"
+              aria-label="Interactive 3D Memory Book, use Left and Right arrow keys to turn pages"></div>
+          </div>
+
+          <p id="notebook-live-status" class="sr-only" aria-live="polite"></p>
+
+          <div class="notebook-actions" role="group" aria-label="Memory book controls">
+            <button type="button" id="notebook-toggle-cover-btn" class="notebook-act-btn" aria-label="Open notebook"
+              title="Open or close cover">
+              <span class="notebook-act-visual" aria-hidden="true">
+                <svg class="icon-book-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                </svg>
+                <svg class="icon-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" id="notebook-prev-btn" class="notebook-act-btn" aria-label="Previous page" disabled>
+              <span class="notebook-act-visual" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" id="notebook-next-btn" class="notebook-act-btn" aria-label="Next page">
+              <span class="notebook-act-visual" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" id="notebook-add-btn" class="notebook-act-btn" data-open-add-photo
+              aria-expanded="false" aria-controls="add-photo-dialog" aria-label="Add photo to notebook">
+              <span class="notebook-act-visual" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="memory-book-footer">
+          <span class="memory-book-sticker" aria-hidden="true">you so pretty cute! ✨</span>
+        </div>
+
+        <!-- Elevated Desktop Popover / Mobile Bottom Sheet for Adding Photo -->
+        <div id="add-photo-backdrop" class="dialog-backdrop add-photo-backdrop" hidden></div>
+        <div id="add-photo-dialog" class="add-photo-dialog" role="dialog" aria-modal="false"
+          aria-labelledby="add-photo-title" hidden>
+          <div class="dialog-header">
+            <h3 id="add-photo-title" class="dialog-title">Add Photo to Memory Book</h3>
+            <button type="button" id="close-add-photo-btn" class="dialog-close-btn" aria-label="Close Add Photo form">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <form id="add-photo-form" class="dialog-form" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="notebook-file-input">Choose Photo (JPG, PNG, WebP)</label>
+              <div class="notebook-upload-box">
+                <input id="notebook-file-input" class="notebook-file-input" type="file"
+                  accept="image/png,image/jpeg,image/webp">
+                <button type="button" id="notebook-pick-file-btn" class="notebook-pick-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="3" />
+                    <circle cx="8.5" cy="9.5" r="1.5" />
+                    <path d="m21 15-5-5L5 20" />
+                  </svg>
+                  <span id="notebook-file-name">Select an image...</span>
+                </button>
+                <div id="notebook-preview-wrap" class="notebook-preview-wrap" hidden>
+                  <div class="notebook-preview-media">
+                    <img id="notebook-preview-img" src="" alt="Selected memory preview">
+                  </div>
+                  <div class="notebook-preview-bar">
+                    <span id="notebook-preview-meta" class="notebook-preview-meta"></span>
+                    <div class="notebook-preview-actions">
+                      <button type="button" id="notebook-replace-btn" class="notebook-mini-btn">Replace</button>
+                      <button type="button" id="notebook-adjust-btn" class="notebook-mini-btn">Adjust</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p id="notebook-file-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="notebook-caption-input">Caption (optional)</label>
+              <input id="notebook-caption-input" class="form-input" type="text" placeholder="e.g. Golden hour coffee..."
+                maxlength="60" autocomplete="off">
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="notebook-add-note-label">Left-Page Label / Date (optional)</label>
+              <input id="notebook-add-note-label" class="form-input" type="text" placeholder="e.g. FEB 14 • CAFE"
+                maxlength="32" autocomplete="off">
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="notebook-add-note-text">Left-Page Diary Note (optional)</label>
+              <textarea id="notebook-add-note-text" class="form-input form-textarea" rows="2" maxlength="220"
+                placeholder="Write a short memory or diary entry..."></textarea>
+            </div>
+
+            <button type="button" id="notebook-save-btn" class="btn btn-primary btn-save-game is-empty-disabled"
+              aria-disabled="true" aria-busy="false">+ Add to Notebook</button>
+          </form>
+        </div>
+      </article>
+    </div>
+
+    <!-- ROW 3: Full-Width "My Socials & Links" Card -->
+    <section id="socials" class="card socials-card" aria-labelledby="socials-heading">
+      <div class="socials-header">
+        <div class="socials-header-copy">
+          <h2 id="socials-heading" class="section-heading">My Socials &amp; Links</h2>
+          <p class="section-subtitle">Curated links across all my favorite corners</p>
+        </div>
+        <div class="socials-controls" data-role="socials-controls">
+          <button type="button" id="toggle-edit-socials-btn" class="btn btn-secondary socials-edit-toggle"
+            aria-pressed="false" aria-label="Edit social links">
+            <svg class="socials-edit-icon-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <svg class="socials-edit-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            <span id="toggle-edit-socials-label">Edit</span>
+          </button>
+          <button type="button" id="open-add-social-btn" class="btn btn-primary socials-add-btn"
+            aria-label="Add social link" aria-haspopup="dialog" aria-controls="social-modal">
+            + Add Link
+          </button>
+        </div>
+      </div>
+
+      <div id="socials-empty" class="socials-empty" hidden>
+        <p class="socials-empty__text">No social links yet</p>
+        <button type="button" id="empty-add-social-btn" class="btn btn-primary">+ Add Link</button>
+      </div>
+
+      <div id="socials-grid" class="socials-grid">
+        <a class="social-mini-card" href="https://instagram.com/delmiesun" target="_blank" rel="noopener noreferrer"
+          aria-label="Visit Instagram (@delmiesun), opens in a new tab">
+          <span class="social-main">
+            <span class="social-icon-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="social-info">
+              <span class="social-name">Instagram</span>
+              <span class="social-handle">@delmiesun</span>
+            </span>
+          </span>
+        </a>
+
+        <a class="social-mini-card" href="https://pinterest.com/anlusher" target="_blank" rel="noopener noreferrer"
+          aria-label="Visit Pinterest (@anlusher), opens in a new tab">
+          <span class="social-main">
+            <span class="social-icon-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.6-.299-1.486c0-1.39.806-2.428 1.81-2.428.852 0 1.264.64 1.264 1.408 0 .858-.546 2.14-.828 3.33-.236.995.5 1.807 1.48 1.807 1.778 0 3.144-1.874 3.144-4.58 0-2.393-1.72-4.068-4.176-4.068-2.845 0-4.516 2.135-4.516 4.34 0 .859.331 1.781.745 2.281a.3.3 0 0 1 .069.288l-.278 1.133c-.044.183-.145.223-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.525-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z" />
+              </svg>
+            </span>
+            <span class="social-info">
+              <span class="social-name">Pinterest</span>
+              <span class="social-handle">@anlusher</span>
+            </span>
+          </span>
+        </a>
+
+        <a class="social-mini-card" href="https://tiktok.com/@augustflow" target="_blank" rel="noopener noreferrer"
+          aria-label="Visit TikTok (@tiktok), opens in a new tab">
+          <span class="social-main">
+            <span class="social-icon-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z" />
+              </svg>
+            </span>
+            <span class="social-info">
+              <span class="social-name">TikTok</span>
+              <span class="social-handle">@tiktok</span>
+            </span>
+          </span>
+        </a>
+
+        <a class="social-mini-card" href="https://x.com/augustflow" target="_blank" rel="noopener noreferrer"
+          aria-label="Visit Twitter/X (@twitter/X), opens in a new tab">
+          <span class="social-main">
+            <span class="social-icon-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </span>
+            <span class="social-info">
+              <span class="social-name">Twitter/X</span>
+              <span class="social-handle">@twitter/X</span>
+            </span>
+          </span>
+        </a>
+
+        <a class="social-mini-card" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer"
+          aria-label="Listen on Spotify (@spotify.com), opens in a new tab">
+          <span class="social-main">
+            <span class="social-icon-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.434-5.305-1.76-8.786-.963-.335.077-.67-.133-.746-.47-.077-.334.132-.67.47-.745 3.809-.871 7.077-.496 9.713 1.115.293.18.386.563.206.856zm1.224-2.723c-.226.367-.706.482-1.073.257-2.687-1.652-6.785-2.131-9.965-1.166-.413.127-.848-.106-.973-.517-.125-.413.108-.848.52-.973 3.632-1.102 8.147-.568 11.234 1.328.366.226.48.707.257 1.071zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71c-.493.15-1.016-.128-1.166-.62-.149-.493.129-1.016.621-1.166 3.532-1.073 9.404-.865 13.115 1.338.445.264.59.838.327 1.282-.264.443-.838.588-1.281.322z" />
+              </svg>
+            </span>
+            <span class="social-info">
+              <span class="social-name">Spotify</span>
+              <span class="social-handle">@spotify.com</span>
+            </span>
+          </span>
+        </a>
+
+        <a class="social-mini-card" href="https://github.com/augustflow" target="_blank" rel="noopener noreferrer"
+          aria-label="Visit GitHub (@github.com), opens in a new tab">
+          <span class="social-main">
+            <span class="social-icon-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </span>
+            <span class="social-info">
+              <span class="social-name">GitHub</span>
+              <span class="social-handle">@github.com</span>
+            </span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ROW 4: Full-Width "Favorite Moments" Card -->
+    <section id="moments" class="card moments-card" aria-labelledby="moments-heading">
+      <div class="moments-header">
+        <div class="moments-header-copy">
+          <h2 id="moments-heading" class="serif-heading">Favorite Moments</h2>
+          <p class="section-subtitle">Enjoy moments with besties • melt camera</p>
+        </div>
+
+        <div class="moments-controls" data-role="moments-controls">
+          <span id="moments-edit-status" class="moments-edit-status" hidden aria-live="polite">• Scroll paused</span>
+          <button type="button" id="toggle-edit-moments-btn" class="btn btn-secondary moments-edit-toggle"
+            aria-pressed="false" aria-controls="moments-viewport">
+            <svg class="moments-edit-icon-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+              <path d="m15 5 4 4" />
+            </svg>
+            <svg class="moments-edit-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span class="moments-edit-toggle__label">Edit</span>
+          </button>
+          <button type="button" id="open-add-moment-btn" class="btn btn-primary moments-add-btn" aria-expanded="false"
+            aria-controls="moment-modal">+ Add Photo</button>
+        </div>
+      </div>
+
+      <div id="moments-viewport" class="moments-viewport" role="region" aria-roledescription="carousel"
+        aria-label="Favorite Moments gallery">
+        <div id="moments-track" class="moments-track">
+          <figure class="moment-card moment-card--narrow" data-moment-id="moment-1">
+            <div class="moment-card__media has-fallback">
+              <img src="assets/images/moments/moment-1.jpg"
+                alt="Iced matcha and caramel latte beside a vintage film camera on a cafe table" width="480"
+                height="360" loading="lazy" decoding="async" draggable="false">
+              <span class="fallback-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <circle cx="8.5" cy="9.5" r="1.5" />
+                  <path d="m21 15-5-5L5 20" />
+                </svg>
+              </span>
+              <button type="button" class="reaction-pill" data-moment-id="moment-1" aria-pressed="false"
+                aria-label="React with heart to cafe catch-ups">❤️</button>
+            </div>
+            <figcaption class="moment-card__caption">cafe catch-ups</figcaption>
+          </figure>
+
+          <figure class="moment-card moment-card--wide" data-moment-id="moment-2">
+            <div class="moment-card__media has-fallback">
+              <img src="assets/images/moments/moment-2.jpg"
+                alt="Best friends laughing along a pastel sunset boardwalk on 35mm film" width="480" height="360"
+                loading="lazy" decoding="async" draggable="false">
+              <span class="fallback-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <circle cx="8.5" cy="9.5" r="1.5" />
+                  <path d="m21 15-5-5L5 20" />
+                </svg>
+              </span>
+              <button type="button" class="reaction-pill" data-moment-id="moment-2" aria-pressed="false"
+                aria-label="React with smile to golden hour walk">😄</button>
+            </div>
+            <figcaption class="moment-card__caption">golden hour walk</figcaption>
+          </figure>
+
+          <figure class="moment-card moment-card--narrow" data-moment-id="moment-3">
+            <div class="moment-card__media has-fallback">
+              <img src="assets/images/moments/moment-3.jpg"
+                alt="Vinyl records, fairy lights, and a cozy polaroid diary spread at night" width="480" height="360"
+                loading="lazy" decoding="async" draggable="false">
+              <span class="fallback-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <circle cx="8.5" cy="9.5" r="1.5" />
+                  <path d="m21 15-5-5L5 20" />
+                </svg>
+              </span>
+              <button type="button" class="reaction-pill" data-moment-id="moment-3" aria-pressed="false"
+                aria-label="React with thumbs up to late-night vinyl">👍</button>
+            </div>
+            <figcaption class="moment-card__caption">late-night vinyl</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div id="moments-empty" class="moments-empty" hidden>
+        <p class="moments-empty__text">No moments yet</p>
+        <button type="button" id="empty-add-moment-btn" class="btn btn-primary moments-add-btn">+ Add Photo</button>
+      </div>
+    </section>
+
+    <!-- ROW 5: Full-Width "Game IDs & Accounts" Card -->
+    <section id="games" class="card games-card" aria-labelledby="games-heading">
+      <div class="games-header">
+        <div>
+          <h2 id="games-heading" class="section-heading">Game IDs &amp; Accounts</h2>
+        </div>
+
+        <div class="games-header-actions" data-role="games-controls">
+          <button type="button" id="toggle-edit-games-btn" class="btn btn-secondary btn-edit-games" aria-pressed="false"
+            aria-controls="game-list">Edit</button>
+          <button type="button" id="open-add-game-btn" class="btn btn-primary btn-add-game" aria-expanded="false"
+            aria-controls="add-game-dialog">+ Add Game</button>
+        </div>
+      </div>
+
+      <div id="games-empty" class="games-empty-box" hidden>
+        <p class="games-empty-box__text">No game accounts yet</p>
+        <button type="button" id="empty-add-game-btn" class="btn btn-primary">+ Add Game</button>
+      </div>
+
+      <ul id="game-list" class="game-list" aria-live="polite"></ul>
+
+      <!-- Smart Dynamic PH Game Presets Modal (Desktop Centered Dialog / Mobile Bottom Sheet) -->
+      <div id="add-game-backdrop" class="dialog-backdrop add-game-backdrop" hidden></div>
+      <div id="add-game-dialog" class="add-game-dialog" role="dialog" aria-modal="false"
+        aria-labelledby="add-game-title" hidden>
+        <div class="dialog-header">
+          <h3 id="add-game-title" class="dialog-title">Add Game Account</h3>
+          <button type="button" id="close-add-game-btn" class="dialog-close-btn" aria-label="Close game form">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="add-game-form" class="dialog-form" novalidate>
+          <div class="game-quick-chips-wrap">
+            <div id="game-quick-chips" class="game-quick-chips" role="group" aria-label="Popular PH games"></div>
+          </div>
+
+          <div class="form-field">
+            <span id="game-select-label" class="form-label">Game</span>
+            <div id="game-select-wrap" class="game-select-wrap">
+              <button type="button" id="game-select-trigger" class="game-select-trigger" role="combobox"
+                aria-labelledby="game-select-label" aria-expanded="false" aria-haspopup="listbox"
+                aria-controls="game-select-listbox">
+                <span id="game-trigger-content" class="game-select-trigger__content"></span>
+                <svg class="game-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+
+              <div id="game-select-menu" class="game-select-menu" hidden>
+                <div class="game-select-search-wrap">
+                  <svg class="game-select-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input type="search" id="game-select-search" class="game-select-search" placeholder="Search games..."
+                    autocomplete="off" aria-label="Search game presets">
+                </div>
+                <ul id="game-select-listbox" class="game-select-listbox" role="listbox" aria-label="Game presets"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div id="game-dynamic-fields" class="game-dynamic-fields"></div>
+
+          <div id="game-row-preview" class="game-row-preview" aria-live="polite">
+            <span class="game-row-preview__meta" id="game-preview-meta">Preview</span>
+            <span class="game-row-preview__right">
+              <span class="game-id" id="game-preview-pill">—</span>
+              <span class="game-row-preview__btn" id="game-preview-copy">Copy ID</span>
+            </span>
+          </div>
+
+          <div class="moment-modal__footer game-modal__footer">
+            <button type="button" id="game-remove-btn" class="moment-remove-btn" hidden>Remove</button>
+            <div class="moment-modal__actions">
+              <button type="button" id="game-cancel-btn" class="btn btn-secondary moment-cancel-btn">Cancel</button>
+              <button type="submit" id="game-submit-btn" class="btn btn-primary moment-submit-btn">Save Game</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Minimal Footer (v2.25 — Facebook Page Glass Capsule CTA) -->
+    <footer class="site-footer" aria-label="Site footer">
+      <div class="card footer-card">
+        <div class="footer-brand">
+          <span class="footer-brand__name">M&amp;N CARD</span>
+          <span class="footer-brand__sub">THE MARK OF CONNECTION</span>
+        </div>
+
+        <a class="footer-fb-pill" href="https://www.facebook.com/profile.php?id=61596858306428" target="_blank"
+          rel="noopener noreferrer" aria-label="Follow M&amp;N Card on Facebook (opens in a new tab)">
+          <span class="footer-fb-pill__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.2v3h2.5V21h2.8Z" />
+            </svg>
+          </span>
+          <span class="footer-fb-pill__label">Follow us on Facebook</span>
+        </a>
+      </div>
+      <p class="footer-meta">&copy; 2026 M&amp;N Card</p>
+    </footer>
+  </main>
+
+  <!-- Sole Primary Navigation: Vanilla JS Floating Dock -->
+  <nav id="floating-dock" aria-label="Primary Navigation">
+    <noscript>
+      <div class="dock-noscript">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#socials">Socials</a>
+        <a href="#moments">Moments</a>
+        <a href="#games">Games</a>
+      </div>
+    </noscript>
+  </nav>
+
+  <!-- Theme Picker Popover (Desktop) / Bottom Sheet (Mobile) -->
+  <div id="theme-picker-backdrop" class="dialog-backdrop" hidden></div>
+  <div id="theme-picker-dialog" class="theme-picker-dialog" role="dialog" aria-labelledby="theme-picker-title"
+    aria-modal="false" hidden>
+    <div class="dialog-header theme-picker-header">
+      <h2 id="theme-picker-title" class="dialog-title">Choose Theme</h2>
+      <button type="button" id="close-theme-picker-btn" class="dialog-close-btn" aria-label="Close theme picker">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="theme-picker-grid" class="theme-picker-grid" role="group" aria-label="Theme palettes"></div>
+  </div>
+
+  <!-- Add / Edit Moment Modal (Desktop) / Bottom Sheet (Mobile) -->
+  <div id="moment-modal-backdrop" class="dialog-backdrop moment-modal-backdrop" hidden></div>
+  <div id="moment-modal" class="moment-modal" role="dialog" aria-modal="true" aria-labelledby="moment-modal-title"
+    hidden>
+    <div class="dialog-header moment-modal__header">
+      <h2 id="moment-modal-title" class="dialog-title">Add Moment</h2>
+      <button type="button" id="close-moment-modal-btn" class="dialog-close-btn" aria-label="Close moment dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <form id="moment-form" class="dialog-form" novalidate>
+      <input type="file" id="moment-file-input" class="sr-only" accept="image/jpeg,image/png,image/webp">
+
+      <div class="form-field">
+        <div id="moment-photo-zone" class="moment-modal__photo-zone">
+          <img id="moment-preview-img" class="moment-modal__preview-img" src="" alt="Selected moment preview" hidden>
+          <div class="moment-photo-actions">
+            <button type="button" id="moment-replace-photo-btn" class="moment-replace-pill" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                <circle cx="12" cy="13" r="3" />
+              </svg>
+              <span>Replace Photo</span>
+            </button>
+            <button type="button" id="moment-adjust-photo-btn" class="moment-replace-pill moment-adjust-pill" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2v14a2 2 0 0 0 2 2h14" />
+                <path d="M18 22V8a2 2 0 0 0-2-2H2" />
+              </svg>
+              <span>Adjust</span>
+            </button>
+          </div>
+
+          <button type="button" id="moment-choose-photo-btn" class="moment-dropzone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+              <circle cx="12" cy="13" r="3" />
+            </svg>
+            <span class="moment-dropzone__title">Choose Photo</span>
+            <span class="moment-dropzone__hint">JPG, PNG, or WEBP</span>
+          </button>
+        </div>
+        <span id="moment-file-error" class="field-error" role="alert"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="moment-caption-input" class="form-label">Caption</label>
+        <input type="text" id="moment-caption-input" class="form-input" maxlength="40"
+          placeholder="e.g. matcha run with besties" autocomplete="off">
+        <span id="moment-caption-error" class="field-error" role="alert"></span>
+      </div>
+
+      <div class="form-field">
+        <span id="moment-reaction-label" class="form-label">Reaction</span>
+        <div id="moment-emoji-row" class="moment-emoji-row" role="group" aria-labelledby="moment-reaction-label">
+          <button type="button" class="moment-emoji-btn" data-emoji="❤️" aria-pressed="true"
+            aria-label="Select heart reaction">❤️</button>
+          <button type="button" class="moment-emoji-btn" data-emoji="😄" aria-pressed="false"
+            aria-label="Select smile reaction">😄</button>
+          <button type="button" class="moment-emoji-btn" data-emoji="👍" aria-pressed="false"
+            aria-label="Select thumbs up reaction">👍</button>
+          <button type="button" class="moment-emoji-btn" data-emoji="✨" aria-pressed="false"
+            aria-label="Select sparkles reaction">✨</button>
+          <button type="button" class="moment-emoji-btn" data-emoji="🔥" aria-pressed="false"
+            aria-label="Select fire reaction">🔥</button>
+          <button type="button" class="moment-emoji-btn" data-emoji="☕" aria-pressed="false"
+            aria-label="Select coffee reaction">☕</button>
+        </div>
+      </div>
+
+      <div class="moment-modal__footer">
+        <button type="button" id="moment-remove-btn" class="moment-remove-btn" hidden>Remove</button>
+        <div class="moment-modal__actions">
+          <button type="button" id="moment-cancel-btn" class="btn btn-secondary moment-cancel-btn">Cancel</button>
+          <button type="submit" id="moment-submit-btn" class="btn btn-primary moment-submit-btn">Add Moment</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Memory Book Focus Mode Overlay (v2.31 — Static Same-Root Sibling, Single-Node FLIP Zoom) -->
+  <div id="notebook-focus-overlay" class="notebook-focus-overlay" role="dialog" aria-modal="true"
+    aria-label="Memory Book Focus Mode" hidden>
+    <button type="button" id="notebook-focus-close-btn" class="notebook-focus-close-btn"
+      aria-label="Close Memory Book">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+    <div id="notebook-focus-scene" class="notebook-focus-scene">
+      <div id="notebook-focus-book-slot" class="notebook-focus-book-slot"></div>
+    </div>
+    <div id="notebook-focus-controls-slot" class="notebook-focus-controls-slot"></div>
+  </div>
+
+  <!-- Full-View Favorite Moments Photo Lightbox (v2.33 — Static Same-Root Sibling) -->
+  <div id="moment-lightbox" class="moment-lightbox" role="dialog" aria-modal="true" aria-label="Photo preview" hidden>
+    <div class="lightbox__topbar">
+      <span id="lightbox-mobile-counter" class="lightbox__mobile-counter" hidden>1 / 1</span>
+      <button type="button" id="lightbox-close-btn" class="lightbox__ctrl-btn lightbox__close-btn"
+        aria-label="Close photo preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <button type="button" id="lightbox-prev-btn" class="lightbox__ctrl-btn lightbox__nav-btn lightbox__nav-btn--prev"
+      aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+
+    <div id="lightbox-stage" class="lightbox__stage">
+      <img id="lightbox-img" class="lightbox__img" src="" alt="" draggable="false">
+      <div id="lightbox-meta" class="lightbox__meta">
+        <span id="lightbox-emoji" class="lightbox__emoji" aria-hidden="true">❤️</span>
+        <div class="lightbox__text-group">
+          <span id="lightbox-caption" class="lightbox__caption"></span>
+          <span id="lightbox-date-wrap" class="lightbox__date-wrap" hidden>
+            <span class="lightbox__dot" aria-hidden="true">•</span>
+            <svg class="lightbox__cal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span id="lightbox-date" class="lightbox__date"></span>
+          </span>
+        </div>
+        <span id="lightbox-desktop-counter" class="lightbox__desktop-counter">
+          <span class="lightbox__dot" aria-hidden="true">•</span>
+          <span id="lightbox-counter-text">1 / 1</span>
+        </span>
+      </div>
+    </div>
+
+    <button type="button" id="lightbox-next-btn" class="lightbox__ctrl-btn lightbox__nav-btn lightbox__nav-btn--next"
+      aria-label="Next photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Reusable Theme-Aware Edit Diary Note Modal (v2.29 — Static Same-Root Sibling) -->
+  <div id="notebook-note-backdrop" class="dialog-backdrop notebook-note-backdrop" hidden></div>
+  <div id="notebook-note-modal" class="notebook-note-modal" role="dialog" aria-modal="true"
+    aria-labelledby="notebook-note-modal-title" hidden>
+    <div class="notebook-note-handle" aria-hidden="true"></div>
+    <div class="dialog-header notebook-note-modal__header">
+      <h2 id="notebook-note-modal-title" class="dialog-title">Edit Diary Note • Page 01</h2>
+      <button type="button" id="close-notebook-note-btn" class="dialog-close-btn" aria-label="Close diary note dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <form id="notebook-note-form" class="dialog-form" novalidate>
+      <div class="form-field">
+        <label class="form-label" for="notebook-note-label">Label / Date (optional)</label>
+        <input id="notebook-note-label" class="form-input" type="text" maxlength="32"
+          placeholder="e.g. VOL. 01 • KEEPSAKES" autocomplete="off">
+      </div>
+
+      <div class="form-field">
+        <div class="notebook-note-field-head">
+          <label class="form-label" for="notebook-note-text">Diary Note / Caption (optional)</label>
+          <span id="notebook-note-counter" class="notebook-note-counter" aria-live="polite">0 / 220</span>
+        </div>
+        <textarea id="notebook-note-text" class="form-input form-textarea" rows="4" maxlength="220"
+          placeholder="Write a short memory or diary entry..."></textarea>
+      </div>
+
+      <div class="moment-modal__footer notebook-note-modal__footer">
+        <button type="button" id="notebook-note-clear-btn" class="notebook-note-clear-btn">Clear</button>
+        <div class="moment-modal__actions">
+          <button type="button" id="notebook-note-cancel-btn" class="btn btn-secondary moment-cancel-btn">Cancel</button>
+          <button type="submit" id="notebook-note-save-btn" class="btn btn-primary moment-submit-btn"
+            aria-busy="false">Save Note</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Universal Photo Crop, Zoom & Angle Adjuster Modal (v2.23 — Static Same-Root Sibling, Stacks Above All Modals) -->
+  <div id="crop-modal-backdrop" class="dialog-backdrop crop-modal-backdrop" hidden></div>
+  <div id="crop-modal" class="crop-modal" role="dialog" aria-modal="true" aria-labelledby="crop-modal-title" hidden>
+    <div class="crop-handle" aria-hidden="true"></div>
+    <div class="dialog-header crop-modal__header">
+      <h2 id="crop-modal-title" class="dialog-title">Adjust Photo</h2>
+      <button type="button" id="crop-close-btn" class="dialog-close-btn" aria-label="Cancel and close crop editor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="crop-stage" class="crop-stage"
+      aria-label="Interactive photo crop canvas. Drag to pan, scroll or pinch to zoom.">
+      <canvas id="crop-canvas" class="crop-canvas"></canvas>
+      <div id="crop-hint" class="crop-hint" aria-hidden="true">Pinch to zoom · Drag to pan</div>
+    </div>
+
+    <div class="crop-controls">
+      <div id="crop-presets-wrap" class="crop-presets-wrap" hidden>
+        <div id="crop-presets" class="crop-presets" role="group" aria-label="Aspect ratio presets"></div>
+      </div>
+
+      <div class="crop-sliders">
+        <div class="crop-slider-row">
+          <div class="crop-slider-head">
+            <label for="crop-zoom-slider" class="crop-slider-label">Zoom</label>
+            <span id="crop-zoom-value" class="crop-slider-value">1.0x</span>
+          </div>
+          <div class="crop-range-wrap">
+            <input id="crop-zoom-slider" class="crop-range" type="range" min="1" max="3" step="0.01" value="1"
+              style="--range-pct: 0%;" aria-label="Zoom level">
+          </div>
+        </div>
+
+        <div class="crop-slider-row">
+          <div class="crop-slider-head">
+            <label for="crop-angle-slider" class="crop-slider-label">Angle</label>
+            <span id="crop-angle-value" class="crop-slider-value">0°</span>
+          </div>
+          <div class="crop-range-wrap has-zero-tick">
+            <input id="crop-angle-slider" class="crop-range" type="range" min="-45" max="45" step="0.5" value="0"
+              style="--range-pct: 50%;" aria-label="Straighten angle in degrees">
+            <span class="crop-zero-tick" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="crop-transform-row" role="group" aria-label="Quick transform controls">
+        <button type="button" id="crop-rot-left-btn" class="crop-tool-btn" aria-label="Rotate 90 degrees left"
+          title="Rotate -90°">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>-90°</span>
+        </button>
+        <button type="button" id="crop-rot-right-btn" class="crop-tool-btn" aria-label="Rotate 90 degrees right"
+          title="Rotate +90°">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+            <path d="M21 3v5h-5" />
+          </svg>
+          <span>+90°</span>
+        </button>
+        <button type="button" id="crop-flip-btn" class="crop-tool-btn" aria-pressed="false"
+          aria-label="Flip horizontally" title="Flip H">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v18" />
+            <path d="m8 7-5 5 5 5V7Z" />
+            <path d="m16 7 5 5-5 5V7Z" />
+          </svg>
+          <span>Flip</span>
+        </button>
+        <button type="button" id="crop-reset-btn" class="crop-tool-btn" aria-label="Reset crop adjustments"
+          title="Reset">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="crop-modal__footer">
+      <button type="button" id="crop-cancel-btn" class="btn btn-secondary crop-footer-btn">Cancel</button>
+      <button type="button" id="crop-apply-btn" class="btn btn-primary crop-footer-btn" aria-busy="false">Apply
+        Crop</button>
+    </div>
+  </div>
+
+  <!-- Reusable Theme-Aware Edit Profile / Avatar / Note Modal (Desktop) & Bottom Sheet (Mobile) -->
+  <div id="profile-modal-backdrop" class="dialog-backdrop profile-modal-backdrop" hidden></div>
+  <div id="profile-modal" class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title"
+    hidden>
+    <div class="dialog-header profile-modal__header">
+      <h3 id="profile-modal-title" class="dialog-title">Edit Profile</h3>
+      <button type="button" id="close-profile-modal-btn" class="dialog-close-btn" aria-label="Close edit profile modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <form id="profile-form" class="dialog-form" novalidate>
+      <div class="profile-avatar-picker" id="profile-avatar-section">
+        <div class="profile-avatar-preview has-fallback" id="profile-avatar-preview" data-initials="MN">
+          <img id="profile-avatar-preview-img" src="" alt="Profile photo preview" hidden>
+        </div>
+        <div class="profile-avatar-picker__meta">
+          <input type="file" id="profile-avatar-input" accept="image/jpeg,image/png,image/webp" hidden>
+          <div class="profile-avatar-picker__btns">
+            <button type="button" id="profile-avatar-pick-btn" class="btn btn-secondary profile-avatar-btn">Change
+              Photo</button>
+            <button type="button" id="profile-avatar-adjust-btn" class="btn btn-secondary profile-avatar-btn"
+              hidden>Adjust</button>
+            <button type="button" id="profile-avatar-reset-btn" class="profile-avatar-reset-btn" hidden>Reset
+              Photo</button>
+          </div>
+          <p class="profile-avatar-hint">JPG, PNG, or WEBP • Square-cropped locally</p>
+          <span id="profile-avatar-error" class="field-error" role="alert"></span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="profile-display-name" class="form-label">Display Name</label>
+        <input type="text" id="profile-display-name" class="form-input" maxlength="40" required
+          placeholder="e.g. M&amp;N Card" autocomplete="name">
+        <span id="profile-name-error" class="field-error" role="alert"></span>
+      </div>
+
+      <div class="profile-form-row">
+        <div class="form-field">
+          <label for="profile-handle" class="form-label">Handle</label>
+          <input type="text" id="profile-handle" class="form-input" maxlength="30" placeholder="@mncard"
+            autocomplete="username">
+        </div>
+        <div class="form-field">
+          <label for="profile-welcome-badge" class="form-label">Welcome Badge</label>
+          <input type="text" id="profile-welcome-badge" class="form-input" maxlength="40"
+            placeholder="✨ Welcome to my corner" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="profile-modal__divider" id="profile-note-section">
+        <span class="profile-modal__micro-heading">About / Note Card</span>
+      </div>
+
+      <div class="profile-form-row">
+        <div class="form-field">
+          <label for="profile-note-heading" class="form-label">Card Title</label>
+          <input type="text" id="profile-note-heading" class="form-input" maxlength="32" placeholder="Flow's note"
+            autocomplete="off">
+        </div>
+        <div class="form-field">
+          <label for="profile-note-subtitle" class="form-label">Subtitle</label>
+          <input type="text" id="profile-note-subtitle" class="form-input" maxlength="60"
+            placeholder="welcome to my digital tambayan." autocomplete="off">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="profile-note-bio" class="form-label">Short Bio</label>
+        <textarea id="profile-note-bio" class="form-input form-textarea" rows="2" maxlength="140"
+          placeholder="cozy playlists, late-night games, and daily snaps."></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="profile-note-tags" class="form-label">Tags (comma-separated, up to 5)</label>
+        <input type="text" id="profile-note-tags" class="form-input" maxlength="120"
+          placeholder="music, stargirl, cozy vibes" autocomplete="off">
+      </div>
+
+      <div class="profile-modal__footer">
+        <button type="button" id="profile-reset-defaults-btn" class="moment-remove-btn">Reset Defaults</button>
+        <div class="moment-modal__actions">
+          <button type="button" id="profile-cancel-btn" class="btn btn-secondary moment-cancel-btn">Cancel</button>
+          <button type="submit" id="profile-submit-btn" class="btn btn-primary moment-submit-btn" aria-busy="false">Save
+            Profile</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Reusable Theme-Aware Add / Edit Social Link Modal (Desktop) & Bottom Sheet (Mobile) -->
+  <div id="social-modal-backdrop" class="dialog-backdrop social-modal-backdrop" hidden></div>
+  <div id="social-modal" class="social-modal" role="dialog" aria-modal="true" aria-labelledby="social-modal-title"
+    hidden>
+    <div class="dialog-header social-modal__header">
+      <h3 id="social-modal-title" class="dialog-title">Add Link</h3>
+      <button type="button" id="close-social-modal-btn" class="dialog-close-btn" aria-label="Close social link modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <form id="social-form" class="dialog-form" novalidate>
+      <div class="form-field">
+        <span id="social-platform-label" class="form-label">Platform</span>
+        <div class="social-quick-picks-wrap">
+          <div id="social-quick-picks" class="social-quick-picks" role="group" aria-label="Popular platforms"></div>
+        </div>
+        <div class="social-select-combobox" id="social-select-combobox">
+          <button
+            type="button"
+            id="social-select-trigger"
+            class="social-select-trigger"
+            role="combobox"
+            aria-labelledby="social-platform-label"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="social-select-listbox"
+          >
+            <span id="social-trigger-content" class="social-select-trigger__content"></span>
+            <svg class="social-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div id="social-select-menu" class="social-select-menu" hidden>
+            <div class="social-select-search-wrap">
+              <svg class="social-select-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.2" y2="16.2" />
+              </svg>
+              <input
+                type="search"
+                id="social-select-search"
+                class="social-select-search"
+                placeholder="Search platforms..."
+                autocomplete="off"
+                aria-label="Search social platforms"
+              >
+            </div>
+            <ul id="social-select-listbox" class="social-select-listbox" role="listbox"
+              aria-label="Social platforms"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-form-row">
+        <div class="form-field">
+          <label for="social-label-input" class="form-label">Label</label>
+          <input type="text" id="social-label-input" class="form-input" maxlength="24" required
+            placeholder="e.g. Instagram" autocomplete="off">
+          <span id="social-label-error" class="field-error" role="alert"></span>
+        </div>
+        <div class="form-field">
+          <label for="social-handle-input" class="form-label">Handle / Subtitle</label>
+          <input type="text" id="social-handle-input" class="form-input" maxlength="40" placeholder="e.g. @yourname"
+            autocomplete="off">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="social-url-input" class="form-label">Profile URL</label>
+        <input type="url" id="social-url-input" class="form-input" inputmode="url" maxlength="200" required
+          placeholder="https://instagram.com/yourname" autocomplete="off">
+        <span id="social-url-error" class="field-error" role="alert"></span>
+      </div>
+
+      <div class="moment-modal__footer">
+        <button type="button" id="social-remove-btn" class="moment-remove-btn" hidden>Remove</button>
+        <div class="moment-modal__actions">
+          <button type="button" id="social-cancel-btn" class="btn btn-secondary moment-cancel-btn">Cancel</button>
+          <button type="submit" id="social-submit-btn" class="btn btn-primary moment-submit-btn" aria-busy="false">Add
+            Link</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Slow Connection / Offline Floating Pill Toast -->
+  <div id="mn-network-pill" class="mn-network-pill" role="status" aria-live="polite" hidden>
+    <span class="mn-network-pill__dot" aria-hidden="true"></span>
+    <span id="mn-network-text" class="mn-network-pill__text">Slow connection</span>
+    <button type="button" id="mn-network-retry" class="mn-network-pill__retry">Retry</button>
+    <button type="button" id="mn-network-dismiss" class="mn-network-pill__dismiss" aria-label="Dismiss network notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Accessible Live Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="js/moments.js" defer></script>
+  <script src="js/profile.js" defer></script>
+  <script src="js/socials.js" defer></script>
+  <script src="js/stats.js" defer></script>
+  <script src="js/loader.js" defer></script>
+</body>
+
+</html>
